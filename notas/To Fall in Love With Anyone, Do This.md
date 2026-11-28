@@ -5,7 +5,7 @@ link: https://www.nytimes.com/2015/01/11/style/modern-love-to-fall-in-love-with-
 maturidade: árvore
 ---
 
-**resumo** — Na coluna Modern Love, Mandy Len Catron testa as 36 perguntas do psicólogo Arthur Aron, criadas para gerar intimidade entre dois estranhos. A experiência a convence de que o amor é mais maleável do que imaginamos — algo que também se escolhe e se constrói.
+ Na coluna Modern Love, Mandy Len Catron testa as 36 perguntas do psicólogo Arthur Aron, criadas para gerar intimidade entre dois estranhos. A experiência a convence de que o amor é mais maleável do que imaginamos — algo que também se escolhe e se constrói.
 
 ---
 

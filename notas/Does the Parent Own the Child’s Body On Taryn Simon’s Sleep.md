@@ -6,4 +6,4 @@ link: "https://www.theparisreview.org/blog/2022/04/06/does-the-parent-own-the-ch
 maturidade: semente
 ---
 
-**resumo** — Rachel Cusk parte das fotos de crianças dormindo de Taryn Simon para perguntar o que fazemos quando fotografamos nossos filhos: tratamos a criança como uma obra de nossa autoria? Fotografar uma criança desatenta, defende, é ver sua vulnerabilidade e solidão — vê-la como ela é.
+Rachel Cusk parte das fotos de crianças dormindo de Taryn Simon para perguntar o que fazemos quando fotografamos nossos filhos: tratamos a criança como uma obra de nossa autoria? Fotografar uma criança desatenta, defende, é ver sua vulnerabilidade e solidão: vê-la como ela é.
