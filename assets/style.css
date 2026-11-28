@@ -443,6 +443,23 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 32px; }
 .etiqueta__nota mark { background: linear-gradient(transparent 50%, var(--ocre) 50%); }
 .etiqueta__nota hr { border: 0; border-top: 1px dashed var(--linha); margin: 16px 0; }
 .etiqueta__nota .nota-img { max-width: 100%; height: auto; display: block; margin: 8px 0 12px; }
+.nota-resumo {
+  font-size: 14px;
+  color: var(--tinta-suave);
+  margin-bottom: 14px;
+}
+.nota-resumo:not(:last-child) {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--linha);
+}
+.nota-resumo .mao {
+  display: block;
+  font-family: var(--f-mao);
+  font-size: 19px;
+  color: var(--terracota);
+  margin-bottom: 2px;
+}
+.nota-resumo p { margin: 0; }
 .etiqueta__nota.sem-nota {
   font-family: var(--f-mao);
   font-size: 22px;

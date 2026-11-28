@@ -108,6 +108,14 @@ function markdown(texto) {
   }).join("");
 }
 
+/* separa o "**resumo** — …" (no topo da nota) do que você escreveu depois do --- */
+function partes(nota) {
+  const texto = String(nota || "").trim();
+  const m = texto.match(/^\*\*resumo\*\*\s*[—-]\s*([\s\S]*?)(?:\n\s*\n-{3,}\s*\n([\s\S]*))?$/);
+  if (!m) return { resumo: "", pessoal: texto };
+  return { resumo: m[1].trim(), pessoal: (m[2] || "").trim() };
+}
+
 function textoPuro(md) {
   return String(md || "")
     .replace(/!\[\[[^\]]*\]\]/g, "")
@@ -259,7 +267,7 @@ function desenhar() {
           <span class="ficha__num"><span>${esc(s?.nome || "")}</span></span>
           <span class="ficha__titulo">${esc(f.nome)}</span>
           <span class="ficha__fonte">${esc(f.fonte)}</span>
-          ${f.nota ? (() => { const t = textoPuro(f.nota); return `<span class="ficha__nota">${esc(t.length > 140 ? t.slice(0, 140) + "…" : t)}</span>`; })() : ""}
+          ${partes(f.nota).pessoal ? (() => { const t = textoPuro(partes(f.nota).pessoal); return `<span class="ficha__nota">${esc(t.length > 140 ? t.slice(0, 140) + "…" : t)}</span>`; })() : ""}
           ${f.liga?.length || f.citada?.length ? `<span class="ficha__conexoes" aria-label="conexões">↔ ${(f.liga?.length || 0) + (f.citada?.length || 0)}</span>` : ""}
           <span class="maturidade">${m.icone} ${m.nome}</span>
         </button>
@@ -287,9 +295,11 @@ function abrirFicha(i) {
   $("d-titulo").textContent = f.nome;
   $("d-fonte").textContent = f.fonte;
   const nota = $("d-nota");
-  if (f.nota) nota.innerHTML = markdown(f.nota);
-  else nota.textContent = "ainda sem nota — esta semente está só guardada.";
-  nota.classList.toggle("sem-nota", !f.nota);
+  const { resumo, pessoal } = partes(f.nota);
+  nota.innerHTML =
+    (resumo ? `<div class="nota-resumo"><span class="mao">resumo</span>${markdown(resumo)}</div>` : "") +
+    (pessoal ? markdown(pessoal) : resumo ? "" : esc("ainda sem nota — esta semente está só guardada."));
+  nota.classList.toggle("sem-nota", !resumo && !pessoal);
 
   const lista = (ids) => ids.map((id) => {
     const alvo = fichas[indicePorId[id]];
